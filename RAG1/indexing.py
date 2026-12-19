@@ -8,3 +8,7 @@ load_dotenv()
 embedding=OpenAIEmbeddings(model="text-embedding-3-large")
 vector_store=InMemoryVectorStore(embedding)
 
+chunks=extract_paragraphs("D:\\Projects\\rag-evaluation\\pdfs\\Penguins_ACL.pdf")
+vector_store.add_texts(texts=chunks)
+
+print(f"indexed {len(chunks)} chunks")
