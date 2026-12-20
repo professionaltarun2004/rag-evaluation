@@ -1,4 +1,4 @@
-import RAG1.tools as tl 
+from . import tools as tl 
 from .prompts import system_agent_prompt
 from langchain_openai import ChatOpenAI
 from .tools import collecting_info
@@ -34,3 +34,5 @@ def ask(question)->dict:
         "answer":structured_response.answer,
         "context":structured_response.context
     }
+
+print(ask("what is the diet of penguins"))
